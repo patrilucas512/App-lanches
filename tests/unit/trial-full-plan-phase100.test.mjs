@@ -23,7 +23,7 @@ test("teste em andamento, assinatura paga ou plano interno não bloqueiam", () =
 
 test("painel manda a loja bloqueada para a escolha de plano", () => {
   const dashboard = read("lib/dashboard.ts");
-  assert.match(dashboard, /subscriptions\(status,trial_ends_at,plans\(\*\)\)/);
+  assert.match(dashboard, /subscriptions\(status,trial_ends_at,grace_ends_at,billing_cycle,plans\(\*\)\)/);
   assert.match(dashboard, /if \(billingBlocked && !options\.allowBlocked\) redirect\("\/painel\/escolher-plano"\)/);
   const page = read("app/painel/escolher-plano/page.tsx");
   assert.match(page, /getDashboardContext\(\{ allowBlocked: true \}\)/);
