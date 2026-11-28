@@ -7,7 +7,7 @@ import { parseSignupPlan, signupPlanHref } from "../../lib/signup-plan.ts";
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
 test("lê plano e ciclo do endereço do cadastro", () => {
-  assert.deepEqual(parseSignupPlan("basico", "mensal"), { tier: "basico", cycle: "monthly", label: "Básico", cycleLabel: "mensal" });
+  assert.deepEqual(parseSignupPlan("basico", "mensal"), { tier: "basico", cycle: "monthly", label: "Balcão", cycleLabel: "mensal" });
   assert.equal(parseSignupPlan("Profissional", "anual")?.cycle, "annual");
   assert.equal(parseSignupPlan("profissional-sênior", "annual")?.tier, "senior");
   assert.equal(parseSignupPlan("s", undefined)?.cycle, "monthly");
