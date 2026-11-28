@@ -335,3 +335,10 @@ html:has(.ma-land){scroll-padding-top:72px;scroll-behavior:smooth}
 .ma-land .flist em{font:600 10px/1 var(--f-mono),ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#ffb38a;background:rgba(232,87,42,.18);padding:3px 6px;border-radius:99px;margin-left:4px;vertical-align:2px}
 .ma-land .fmore{margin-top:22px}
 @media(max-width:600px){.ma-land .fpick{justify-content:center;text-align:center}.ma-land .fwrap{grid-template-columns:1fr}.ma-land #pfilter button small{display:none}}
+/* filtro de planos: frase centralizada em cima, botões maiores embaixo */
+.ma-land .fbar{flex-direction:column;justify-content:center;gap:14px}
+.ma-land .fbar>.small{font-size:17px;color:var(--ink)}
+.ma-land #pfilter{padding:6px}
+.ma-land #pfilter button{min-height:56px;padding:0 26px;font-size:18px}
+.ma-land #pfilter button small{font-size:15px}
+@media(max-width:600px){.ma-land .fbar>.small{font-size:15px}.ma-land #pfilter{max-width:100%}.ma-land #pfilter button{min-height:48px;padding:0 12px;font-size:14px}}
