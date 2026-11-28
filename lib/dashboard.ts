@@ -13,7 +13,7 @@ export async function getDashboardContext(options: { allowBlocked?: boolean } = 
   if (!memberships?.length) redirect("/onboarding");
   const preferredStoreId = (await cookies()).get("masterapp_active_store")?.value;
   const member = memberships.find((item: { establishment_id: string }) => item.establishment_id === preferredStoreId) ?? memberships[0];
-  const { data: establishment } = await supabase.from("establishments").select("id, organization_id, name, slug, unit_status, timezone, onboarding_completed, logo_url, menu_display_name, menu_logo_url, accent_color, menu_background_color, menu_surface_color, menu_text_color, menu_muted_color, subscriptions(status,trial_ends_at,grace_ends_at,billing_cycle,plans(*))").eq("id", member.establishment_id).single();
+  const { data: establishment } = await supabase.from("establishments").select("id, organization_id, name, slug, unit_status, timezone, onboarding_completed, logo_url, menu_display_name, menu_logo_url, accent_color, menu_background_color, menu_surface_color, menu_text_color, menu_muted_color, subscriptions(status,trial_ends_at,grace_ends_at,billing_cycle,current_period_end,payment_failed_at,cancel_at_period_end,metadata,plans(*))").eq("id", member.establishment_id).single();
   if (!establishment) redirect("/onboarding");
   const { data: organizationMember } = await supabase.from("organization_members").select("role,all_stores,active").eq("organization_id", establishment.organization_id).eq("user_id", userId).eq("active", true).maybeSingle();
   let storeQuery = supabase.from("establishments").select("id,name,slug,unit_status,capacity_level").eq("organization_id", establishment.organization_id).order("name");
