@@ -114,11 +114,12 @@ export const apresentacaoMarkup = `<header class="top"><div class="wrap">
     </div>
     <figure class="kit"><img src="/images/landing-nova/balcao.jpg" alt="Balcão com maquininha, impressora de comanda e tablet da cozinha" loading="lazy"><figcaption>Maquininha, impressora, tela da cozinha e celular conversando com o mesmo sistema.</figcaption></figure>
     <div class="fbar">
-      <span class="small muted">Ver o que vem no plano:</span>
-      <div class="seg" role="group" aria-label="Filtrar por plano" id="pfilter"><button data-p="all" aria-pressed="true">Todos</button><button data-p="b" aria-pressed="false">Básico</button><button data-p="p" aria-pressed="false">Profissional</button><button data-p="s" aria-pressed="false">Sênior</button></div>
+      <span class="small muted">Escolha um plano para ver o que vem nele:</span>
+      <div class="seg" role="group" aria-label="Filtrar por plano" id="pfilter"><button data-p="b" aria-pressed="true">Básico</button><button data-p="p" aria-pressed="false">Profissional</button><button data-p="s" aria-pressed="false">Sênior</button></div>
     </div>
+    <div class="fpick" id="fpick" aria-live="polite"></div>
     <div class="fwrap" id="fwrap"></div>
-    <p class="small muted" id="fcount" style="margin-top:18px"></p>
+    <div class="fmore" id="fcount"></div>
   </div>
 </section>
 

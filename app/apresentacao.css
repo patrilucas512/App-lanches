@@ -320,3 +320,18 @@ html:has(.ma-land){scroll-padding-top:72px;scroll-behavior:smooth}
 .ma-land .top .wrap{flex-wrap:nowrap}.ma-land .top nav{gap:14px;flex-wrap:nowrap;white-space:nowrap}.ma-land .top nav a{letter-spacing:.06em}.ma-land .top .btn,.ma-land .top .enter{white-space:nowrap;flex:none}
 @media(max-width:1180px){.ma-land .top nav{display:none}.ma-land .top .enter{margin-left:auto;border-left:0}.ma-land .top .enter+.btn{margin-left:0}}
 @media(max-width:600px){.ma-land .top .ln{display:none}.ma-land .top .enter{padding-inline:4px}}
+/* recursos por plano: um quadro por área, lista curta, só o que o plano escolhido traz */
+.ma-land #pfilter button small{font:500 13px var(--f-sans),sans-serif;opacity:.8}
+.ma-land .fpick{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:900px;margin:22px auto 0;padding:16px 20px;border-radius:18px;background:var(--panel);border:1px solid var(--ember);text-align:left}
+.ma-land .fpick b{display:block;font:800 22px var(--f-display),sans-serif}
+.ma-land .fpick span{color:var(--mute);font-size:15px}
+.ma-land .fwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:22px;text-align:left}
+.ma-land .farea{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;animation:rise .4s both}
+.ma-land .farea h3{justify-content:flex-start;font-size:20px}
+.ma-land .farea>p{margin:8px 0 12px;max-width:none;font-size:15px}
+.ma-land .flist{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ma-land .flist li{position:relative;padding-left:24px;font-size:15px;color:var(--ink)}
+.ma-land .flist li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:7px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.ma-land .flist em{font:600 10px/1 var(--f-mono),ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#ffb38a;background:rgba(232,87,42,.18);padding:3px 6px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.ma-land .fmore{margin-top:22px}
+@media(max-width:600px){.ma-land .fpick{justify-content:center;text-align:center}.ma-land .fwrap{grid-template-columns:1fr}.ma-land #pfilter button small{display:none}}
