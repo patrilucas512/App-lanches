@@ -7,7 +7,7 @@ import { LEGAL_LINKS, SAAS_PRIVACY_VERSION, SAAS_TERMS_VERSION } from "@/lib/leg
 import "@/components/legal-document.css";
 import { withLoginNext } from "@/lib/login-next";
 
-export function AuthForm({ mode, notice = "", next = null }: { mode: "login" | "signup"; notice?: string; next?: string | null }) {
+export function AuthForm({ mode, notice = "", next = null, plan = null }: { mode: "login" | "signup"; notice?: string; next?: string | null; plan?: { tier: string; cycle: string } | null }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -33,7 +33,8 @@ export function AuthForm({ mode, notice = "", next = null }: { mode: "login" | "
           options: {
             // Fase 98I: a versão aceita vai com o cadastro; o banco grava o aceite com a data do servidor
             // (public.legal_acceptances, gatilho em auth.users).
-            data: { full_name: String(data.get("name") ?? ""), phone: String(data.get("phone") ?? ""), legal_terms_version: SAAS_TERMS_VERSION, legal_privacy_version: SAAS_PRIVACY_VERSION },
+            // Plano escolhido na landing: public.create_establishment começa o teste nele (requested_plan/requested_cycle).
+            data: { full_name: String(data.get("name") ?? ""), phone: String(data.get("phone") ?? ""), legal_terms_version: SAAS_TERMS_VERSION, legal_privacy_version: SAAS_PRIVACY_VERSION, ...(plan ? { requested_plan: plan.tier, requested_cycle: plan.cycle } : {}) },
             emailRedirectTo: `${redirectOrigin}/auth/callback?next=/onboarding`,
           },
         });

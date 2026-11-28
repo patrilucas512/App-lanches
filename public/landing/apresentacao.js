@@ -82,7 +82,7 @@ function fillSheet(){
 document.getElementById('shM').onclick=()=>{sheetYear=false;fillSheet()};
 document.getElementById('shA').onclick=()=>{sheetYear=true;fillSheet()};
 const toast=document.getElementById('toast');let toastT;
-document.getElementById('shGo').onclick=()=>{const s=SEG[cur];location.href='/cadastro'};
+document.getElementById('shGo').onclick=()=>{const s=SEG[cur];location.href='/cadastro?plano='+({b:'basico',p:'profissional',s:'senior'})[s.plan]+'&ciclo='+(sheetYear?'anual':'mensal')};
 function go(i){let dl=mod(i)-mod(Math.round(phase));if(dl>N/2)dl-=N;if(dl<-N/2)dl+=N;phase=Math.round(phase)+dl;stage.classList.remove('spin');spinFrom=phase;spinT=-1;waitT=0;cur=mod(phase);drag=0;render()}
 let spinFrom=0,spinT=-1,waitT=0;
 document.getElementById('prev').onclick=()=>go(cur-1);
@@ -149,6 +149,7 @@ function bill(){
     b.innerHTML=yearly?`<div class="pr">${brl(eq)} <small>/mês</small></div><p class="was">${brl(a)} por ano · de <s>${brl(full)}</s></p><span class="deal">Você economiza ${brl(save)} no ano</span>`
       :`<div class="pr">${brl(m)} <small>/mês</small></div><p class="was">ou ${brl(a)} no plano anual</p><button class="nudge" type="button">No anual: economize ${brl(save)} por ano →</button>`;});
   document.querySelectorAll(".nudge").forEach(n=>n.onclick=()=>{yearly=true;bill()});
+  document.querySelectorAll("a[data-plano]").forEach(a=>a.href="/cadastro?plano="+a.dataset.plano+"&ciclo="+(yearly?"anual":"mensal"));
 }
 document.getElementById("heroAnnual").addEventListener("click",()=>{yearly=true;bill()});
 document.getElementById("bm").onclick=()=>{yearly=false;bill()};document.getElementById("ba").onclick=()=>{yearly=true;bill()};

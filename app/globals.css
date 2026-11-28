@@ -101,6 +101,10 @@ footer nav { display:flex; gap:24px; }
 .auth-card { max-width:420px; width:100%; }
 .auth-card h1 { font-family:var(--font-display),serif; font-size:48px; font-weight:600; letter-spacing:-.04em; margin:0 0 8px; }
 .auth-card > p { color:var(--muted); font-size:11px; margin-bottom:30px; }
+.signup-plan-chosen { background:var(--cream); border:1px solid var(--line); border-left:3px solid var(--wine); border-radius:10px; display:grid; gap:4px; margin:-14px 0 22px; padding:12px 14px; }
+.signup-plan-chosen b { font-size:13px; }
+.signup-plan-chosen span { color:var(--muted); font-size:11px; line-height:1.5; }
+.signup-plan-chosen a { color:var(--wine); font-size:11px; font-weight:700; text-decoration:underline; }
 .form { display:flex; flex-direction:column; gap:16px; }
 .field { display:flex; flex-direction:column; gap:7px; }
 .field label { font-size:9px; font-weight:800; letter-spacing:.1em; }
