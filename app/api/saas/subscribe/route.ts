@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     const admin = createAdminClient();
     const [{ data: store }, { data: subscription }, { data: plan }, { data: account }, { data: user }] = await Promise.all([
       admin.from("establishments").select("id,name,email").eq("id", membership.establishment_id).single(),
-      admin.from("subscriptions").select("id,status,trial_ends_at").eq("establishment_id", membership.establishment_id).maybeSingle(),
+      admin.from("subscriptions").select("id,status,trial_ends_at,current_period_end").eq("establishment_id", membership.establishment_id).maybeSingle(),
       admin.from("plans").select("id,code,name,monthly_price_cents,annual_price_cents").eq("code", String(body.plan)).eq("active", true).eq("is_public", true).maybeSingle(),
       admin.from("platform_payment_accounts").select("id,environment").eq("provider", "mercado_pago").eq("active", true).maybeSingle(),
       admin.auth.admin.getUserById(userId),
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     const environment = account.environment as GatewayEnvironment;
     const checkoutData = { id, planName: plan.name.trim(), billingCycle: cycle, amountCents, customerName: name, customerEmail: email, establishmentName: store.name };
     const checkout = method === "card"
-      ? await createSaasRecurringCardCheckout({ environment, credential: String(secrets.credential), origin, accountId: account.id, checkout: { ...checkoutData, startDate: subscription?.status === "trialing" ? firstCardChargeDate(subscription.trial_ends_at) : null } })
+      ? await createSaasRecurringCardCheckout({ environment, credential: String(secrets.credential), origin, accountId: account.id, checkout: { ...checkoutData, startDate: subscription?.status === "trialing" ? firstCardChargeDate(subscription.trial_ends_at) : subscription?.status === "active" ? firstCardChargeDate(subscription.current_period_end) : null } })
       : await createSaasHostedCheckout({ provider: "mercado_pago", environment, credential: String(secrets.credential), origin, accountId: account.id, checkout: checkoutData });
     await admin.from("saas_checkout_sessions").update({ external_id: checkout.externalId, checkout_url: checkout.checkoutUrl }).eq("id", id);
     return NextResponse.json({ url: checkout.checkoutUrl });

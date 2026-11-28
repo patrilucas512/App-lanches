@@ -49,7 +49,8 @@ test("assinatura pelo painel: dono escolhe cartão ou Pix, plano e ciclo", () =>
   assert.match(lib, /start_date: checkout\.startDate\.toISOString\(\)/);
   assert.match(chooser, /Assinar no cartão de crédito/);
   assert.match(chooser, /Pagar com Pix ou débito/);
-  assert.match(read("app/painel/escolher-plano/page.tsx"), /if \(!billingBlocked && !trialing\) redirect\("\/painel\/assinatura"\)/);
+  assert.match(read("app/painel/escolher-plano/page.tsx"), /if \(cardOk\) redirect\("\/painel\/assinatura"\)/);
+  assert.match(route, /subscription\?\.status === "active" \? firstCardChargeDate\(subscription\.current_period_end\)/);
 });
 
 test("aviso do Mercado Pago trata pagamento avulso, cartão autorizado e cada cobrança", () => {
