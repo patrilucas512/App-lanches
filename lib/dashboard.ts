@@ -13,7 +13,7 @@ export async function getDashboardContext(options: { allowBlocked?: boolean } = 
   if (!memberships?.length) redirect("/onboarding");
   const preferredStoreId = (await cookies()).get("masterapp_active_store")?.value;
   const member = memberships.find((item: { establishment_id: string }) => item.establishment_id === preferredStoreId) ?? memberships[0];
-  const { data: establishment } = await supabase.from("establishments").select("id, organization_id, name, slug, unit_status, timezone, onboarding_completed, logo_url, menu_display_name, menu_logo_url, accent_color, menu_background_color, menu_surface_color, menu_text_color, menu_muted_color, subscriptions(status,trial_ends_at,plans(*))").eq("id", member.establishment_id).single();
+  const { data: establishment } = await supabase.from("establishments").select("id, organization_id, name, slug, unit_status, timezone, onboarding_completed, logo_url, menu_display_name, menu_logo_url, accent_color, menu_background_color, menu_surface_color, menu_text_color, menu_muted_color, subscriptions(status,trial_ends_at,grace_ends_at,billing_cycle,current_period_end,payment_failed_at,cancel_at_period_end,metadata,plans(*))").eq("id", member.establishment_id).single();
   if (!establishment) redirect("/onboarding");
   const { data: organizationMember } = await supabase.from("organization_members").select("role,all_stores,active").eq("organization_id", establishment.organization_id).eq("user_id", userId).eq("active", true).maybeSingle();
   let storeQuery = supabase.from("establishments").select("id,name,slug,unit_status,capacity_level").eq("organization_id", establishment.organization_id).order("name");
@@ -23,7 +23,7 @@ export async function getDashboardContext(options: { allowBlocked?: boolean } = 
   // lista. Ler `subscriptions[0].plans[0]` deixava o plano sempre nulo: o menu e as telas ignoravam o plano
   // (achado na Fase 98C pelo E2E). Aceita os dois formatos.
   const rawSubscription = establishment.subscriptions as unknown;
-  const subscription = (Array.isArray(rawSubscription) ? rawSubscription[0] : rawSubscription) as { plans?: unknown; status?: string | null; trial_ends_at?: string | null } | null | undefined;
+  const subscription = (Array.isArray(rawSubscription) ? rawSubscription[0] : rawSubscription) as { plans?: unknown; status?: string | null; trial_ends_at?: string | null; grace_ends_at?: string | null; billing_cycle?: string | null } | null | undefined;
   const rawPlan = subscription?.plans;
   // Tipo aberto como antes: as telas leem as colunas do plano direto (establishment.plan?.x_enabled).
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -37,5 +37,5 @@ export async function getDashboardContext(options: { allowBlocked?: boolean } = 
   const unmergedPlan = basePlan ? { ...basePlan, ...(networkPlan ?? {}) } : null;
   const plan = unmergedPlan ? mergeStoreFlags(unmergedPlan, storeFlags) : null;
   const { data: organization } = await supabase.from("organizations").select("id,name,loyalty_mode,status").eq("id", establishment.organization_id).maybeSingle();
-  return { supabase, userId, member, plan, billingBlocked, subscription: subscription ? { status: subscription.status ?? null, trial_ends_at: subscription.trial_ends_at ?? null } : null, organization, organizationMember, availableStores: availableStores ?? [], establishment: { ...establishment, plan, basePlan: unmergedPlan, organization, availableStores: availableStores ?? [] } };
+  return { supabase, userId, member, plan, billingBlocked, subscription: subscription ? { status: subscription.status ?? null, trial_ends_at: subscription.trial_ends_at ?? null, grace_ends_at: subscription.grace_ends_at ?? null, billing_cycle: subscription.billing_cycle ?? null } : null, organization, organizationMember, availableStores: availableStores ?? [], establishment: { ...establishment, plan, basePlan: unmergedPlan, organization, availableStores: availableStores ?? [] } };
 }
