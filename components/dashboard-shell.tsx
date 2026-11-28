@@ -10,6 +10,7 @@ import { operationTheme, brandName, brandLogo, type EstablishmentBrand } from "@
 import { StoreScopeSwitcher } from "@/components/store-scope-switcher";
 import { SystemTour } from "@/components/system-tour";
 import { SecuritySessionBeacon } from "@/components/security-session-beacon";
+import { billingNotice, type BillingSubscription } from "@/lib/saas-subscription";
 import { GlobalCommandPalette } from "@/components/global-command-palette";
 import { NotificationBell } from "@/components/notification-bell";
 import { ContextualKnowledgeHelp } from "@/components/contextual-knowledge-help";
@@ -164,6 +165,10 @@ export function DashboardShell({ children, active = "overview", storeSlug, role,
   // Fase 98C: a tela de um módulo desligado mostra o aviso padrão em vez do conteúdo.
   const basePlan = (brand as { basePlan?: MenuPlan | null } | undefined)?.basePlan ?? null;
   const moduleOff = Boolean(plan) && !isMenuItemEntitled(active, plan as MenuPlan | null);
+  // Aviso do teste e da assinatura (vence em breve, pagamento pendente). Só no painel do dono/gestor, não nas telas da equipe.
+  const rawSubscription = (brand as { subscriptions?: unknown } | undefined)?.subscriptions;
+  const billingSubscription = (Array.isArray(rawSubscription) ? rawSubscription[0] : rawSubscription) as BillingSubscription | null | undefined;
+  const billing = role ? null : billingNotice(billingSubscription, (basePlan as { is_public?: boolean | null } | null)?.is_public !== false);
   const entitledLinks = allLinks.filter(isEntitled);
   const links = role === "attendant" ? attendantLinks.filter(isEntitled)
     : role === "kitchen" ? entitledLinks.filter(link => link.key === "kitchen" || link.key === "my-announcements")
@@ -188,7 +193,7 @@ export function DashboardShell({ children, active = "overview", storeSlug, role,
       <DashboardTopbar links={links} currentLabel={currentLabel} dateLabel={dateLabel} roleLabel={roleLabel(role)} storeSlug={storeSlug} />
       <DashboardMobileNav links={links} active={active} storeSlug={storeSlug} currentLabel={currentLabel} roleLabel={roleLabel(role)} brandName={name} brandLogo={logo} />
       {scope?.availableStores && scope.availableStores.length > 0 && <StoreScopeSwitcher activeStoreId={brand?.id ?? ""} organizationName={scope.organization?.name ?? name} stores={scope.availableStores} />}
-      <div className="dashboard-content">{moduleOff ? <ModuleUnavailable moduleKey={active} reason={moduleOffReason(active, plan as MenuPlan, basePlan)} role={role} /> : children}</div>
+      <div className="dashboard-content">{billing && active !== "billing" && <div className={`billing-notice ${billing.tone}`} role="status"><span>{billing.text}</span><Link href="/painel/escolher-plano">{billing.cta}</Link></div>}{moduleOff ? <ModuleUnavailable moduleKey={active} reason={moduleOffReason(active, plan as MenuPlan, basePlan)} role={role} /> : children}</div>
       {brand?.id && plan?.global_search_enabled !== false && plan?.command_palette_enabled !== false && <GlobalCommandPalette storeId={brand.id} />}
       {brand?.id && plan?.notification_center_enabled !== false && <NotificationBell storeId={brand.id} organizationId={scope?.organization?.id ?? undefined} />}
       {brand?.id && plan?.knowledge_base_enabled !== false && <ContextualKnowledgeHelp storeId={brand.id} />}

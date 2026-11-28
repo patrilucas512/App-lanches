@@ -161,6 +161,15 @@ footer nav { display:flex; gap:24px; }
 .plan-card.featured { background:var(--wine-dark); color:white; transform:translateY(-12px); }
 .plan-card .tag { background:var(--gold); border-radius:999px; color:#251810; font-size:8px; font-weight:800; padding:7px 10px; position:absolute; right:20px; top:20px; }
 .plan-card h2 { font-family:var(--font-display),serif; font-size:32px; margin:10px 0; }
+.subscribe-cycle { display:flex; gap:8px; justify-content:center; margin:-20px auto 40px; flex-wrap:wrap; }
+.subscribe-cycle button { background:#fffaf2; border:1px solid var(--line); border-radius:999px; cursor:pointer; font-size:12px; font-weight:800; padding:11px 18px; }
+.subscribe-cycle button[aria-pressed="true"] { background:var(--wine-dark); border-color:var(--wine-dark); color:#fff; }
+.subscribe-cycle small { font-weight:500; margin-left:6px; opacity:.75; }
+.subscribe-saving { color:var(--sage); font-size:11px; font-weight:800; margin:4px 0 0; }
+.plan-card.featured .subscribe-saving { color:var(--gold); }
+.subscribe-actions { display:grid; gap:6px; margin:18px 0 8px; }
+.subscribe-actions small { font-size:10px; opacity:.7; margin-bottom:6px; }
+.subscribe-error { color:#9b1c1c; }
 .plan-card > p { color:var(--muted); font-size:10px; min-height:34px; }
 .plan-card.featured > p { color:rgba(255,255,255,.6); }
 .price { align-items:baseline; display:flex; gap:5px; margin:25px 0; }
