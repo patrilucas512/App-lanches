@@ -371,5 +371,9 @@ html:has(.ma-land){scroll-padding-top:72px;scroll-behavior:smooth}
 .ma-land .top .btn{min-height:52px;font-size:15px}
 .ma-land .top nav a{flex:none}
 @media(max-width:1440px){.ma-land .top nav a{font-size:13px;letter-spacing:.05em}.ma-land .top .wrap{gap:20px}}
-@media(max-width:1380px){.ma-land .top nav{display:none}.ma-land .top .enter{margin-left:auto}}
+/* o menu fica sempre à mostra no computador, encolhendo a letra em vez de sumir */
+@media(max-width:1380px){.ma-land .top .ln{display:none}.ma-land .top nav a{font-size:12.5px;letter-spacing:.03em;padding:8px 2px}.ma-land .top .wrap{gap:16px}.ma-land .top .enter{padding-left:14px}}
+@media(max-width:1200px){.ma-land .top nav a{font-size:11px;letter-spacing:0}.ma-land .top .logo{font-size:22px}.ma-land .top .wrap{gap:12px;padding-inline:14px}.ma-land .top .btn{padding:0 16px;font-size:13px}}
+@media(min-width:1001px){.ma-land .top nav{display:flex}.ma-land .top .enter{margin-left:0;border-left:1px solid var(--line)}}
+@media(max-width:1000px){.ma-land .top nav{display:none}.ma-land .top .enter{margin-left:auto}}
 @media(max-width:600px){.ma-land .top .wrap{gap:10px;padding:10px 14px}.ma-land .top .logo{font-size:22px}.ma-land .top .enter{font-size:12px}.ma-land .top .btn{min-height:44px;font-size:11px}}
