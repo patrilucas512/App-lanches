@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { trackMeta } from "@/components/site-tracking";
 
 export type OnboardingInitialData = {
   hasEstablishment?: boolean;
@@ -85,6 +86,7 @@ export function OnboardingForm({ initial }: { initial?: OnboardingInitialData })
         });
         // A retry after a failed last step: the store already exists, so only finish the setup.
         if (createError && !/already exists/i.test(createError.message)) throw createError;
+        if (!createError) trackMeta("StartTrial", { value: 0, currency: "BRL" });
       }
       const { data, error } = await supabase.rpc("complete_establishment_onboarding", {
         payload: {

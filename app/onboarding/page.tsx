@@ -1,6 +1,7 @@
 import { Brand } from "@/components/ui";
 import { OnboardingForm, type OnboardingInitialData } from "@/components/onboarding-form";
 import { GuidedOnboarding } from "@/components/guided-onboarding";
+import { SiteTracking } from "@/components/site-tracking";
 import { createClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -70,6 +71,7 @@ export default async function OnboardingPage() {
           <OnboardingForm initial={initial} />
         </div>
       </section>
+      <SiteTracking />
     </main>
   );
 }
