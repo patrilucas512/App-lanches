@@ -351,3 +351,25 @@ html:has(.ma-land){scroll-padding-top:72px;scroll-behavior:smooth}
 .ma-land footer nav{justify-content:center;gap:12px 28px}
 .ma-land footer nav a{font-size:17px;color:#d9cabd;padding:8px 2px}
 .ma-land footer nav a:hover,.ma-land footer nav a:focus-visible{color:var(--ember2)}
+/* todos os botões transparentes acendem em abóbora ao passar o mouse, tocar ou focar */
+.ma-land .btn.ghost,.ma-land .seg button,.ma-land .strip .track button,.ma-land .arrows button,.ma-land .strip .nav,.ma-land .sheet .close,.ma-land .opts button,.ma-land .fmore .btn{transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.ma-land .btn.ghost:hover,.ma-land .btn.ghost:focus-visible,.ma-land .btn.ghost:active,
+.ma-land .seg button[aria-pressed=false]:hover,.ma-land .seg button[aria-pressed=false]:focus-visible,.ma-land .seg button[aria-pressed=false]:active,
+.ma-land .strip .track button[aria-pressed=false]:hover,.ma-land .strip .track button[aria-pressed=false]:active,
+.ma-land .arrows button:hover,.ma-land .arrows button:active,.ma-land .strip .nav:hover,.ma-land .strip .nav:active,
+.ma-land .sheet .close:hover,.ma-land .sheet .close:active,
+.ma-land .opts button[aria-pressed=false]:hover,.ma-land .opts button[aria-pressed=false]:active{background:var(--ember);border-color:var(--ember);color:#fff;box-shadow:0 10px 26px rgba(232,87,42,.35);opacity:1}
+.ma-land .opts button[aria-pressed=false]:hover *,.ma-land .opts button[aria-pressed=false]:active *{color:#fff}
+
+/* topo: ocupa a largura toda, letras maiores e itens espalhados de ponta a ponta */
+.ma-land .top .wrap{max-width:none;gap:28px;padding:16px max(3vw,16px)}
+.ma-land .top .logo{font-size:28px}
+.ma-land .top nav{flex:1;justify-content:space-evenly;margin-left:0;gap:10px}
+.ma-land .top nav a{font-size:14px;letter-spacing:.08em;color:#d9cabd;padding:8px 4px}
+.ma-land .top nav a:hover,.ma-land .top nav a:focus-visible{color:var(--ember2)}
+.ma-land .top .enter{font-size:14px}
+.ma-land .top .btn{min-height:52px;font-size:15px}
+.ma-land .top nav a{flex:none}
+@media(max-width:1440px){.ma-land .top nav a{font-size:13px;letter-spacing:.05em}.ma-land .top .wrap{gap:20px}}
+@media(max-width:1380px){.ma-land .top nav{display:none}.ma-land .top .enter{margin-left:auto}}
+@media(max-width:600px){.ma-land .top .wrap{gap:10px;padding:10px 14px}.ma-land .top .logo{font-size:22px}.ma-land .top .enter{font-size:12px}.ma-land .top .btn{min-height:44px;font-size:11px}}
