@@ -6,7 +6,7 @@ export type SignupPlanTier = "basico" | "profissional" | "senior";
 export type SignupCycle = "monthly" | "annual";
 export type SignupPlan = { tier: SignupPlanTier; cycle: SignupCycle; label: string; cycleLabel: string };
 
-const TIERS: Record<SignupPlanTier, string> = { basico: "Básico", profissional: "Profissional", senior: "Profissional Sênior" };
+const TIERS: Record<SignupPlanTier, string> = { basico: "Balcão", profissional: "Delivery Pro", senior: "Casa Cheia" };
 
 const TIER_ALIASES: Record<string, SignupPlanTier> = {
   basico: "basico", b: "basico",

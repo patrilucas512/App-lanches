@@ -2,7 +2,7 @@
 (()=>{if(!document.getElementById('stage'))return;
 {
 const S={burger:'/images/landing-nova/lojas/burger.jpg',pizza:'/images/landing-nova/lojas/pizza.jpg',churrasco:'/images/landing-nova/lojas/churrasco.jpg',sushi:'/images/landing-nova/lojas/sushi.jpg',marmita:'/images/landing-nova/lojas/marmita.jpg',prato:'/images/landing-nova/lojas/prato.jpg',acai:'/images/landing-nova/lojas/acai.jpg',coffee:'/images/landing-nova/lojas/coffee.jpg',truck:'/images/landing-nova/lojas/truck.jpg',bar:'/images/landing-nova/lojas/bar.jpg',bebidas:'/images/landing-nova/lojas/bebidas.jpg'};
-const P={b:['Básico',49.9,390],p:['Profissional',89.9,990],s:['Profissional Sênior',169.9,1738.9]};
+const P={b:['Balcão',49.9,390],p:['Delivery Pro',89.9,990],s:['Casa Cheia',169.9,1738.9]};
 const R$=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),eqm=a=>Math.floor(a/12*100)/100;
 const SEG=[
 {n:'Lanchonete e hamburgueria',pic:'burger',line:'Pedido pelo link, cozinha avisada e motoboy saindo no ritmo da noite.',plan:'p',f:[['Cardápio por link e QR','Com adicionais e combos'],['Cozinha em tempo real','Fila de preparo com alerta sonoro'],['Delivery com motoboy','Despacho e acompanhamento'],['Impressão da comanda','Impressora térmica com adicionais']]},
@@ -77,7 +77,7 @@ function fillSheet(){
   document.getElementById('shM').setAttribute('aria-pressed',!sheetYear);document.getElementById('shA').setAttribute('aria-pressed',sheetYear);
   document.getElementById('shGo').textContent='Testar 15 dias grátis · '+(sheetYear?R$(eqm(pl[2])):R$(pl[1]))+'/mês';
   const WA='<div class="perk wa"><b>Atendimento pelo WhatsApp</b><span>Incluso neste plano</span></div>',IA='<div class="perk ia"><b>Atendente de IA no WhatsApp</b><span>Incluso neste plano</span></div>';
-  document.getElementById('shPerk').innerHTML={b:'<div class="perk off"><b>Atendimento pelo WhatsApp no Profissional, e atendente de IA no Sênior</b></div>',p:WA+'<div class="perk off"><b>Atendente de IA no plano Sênior</b></div>',s:IA+WA}[s.plan];
+  document.getElementById('shPerk').innerHTML={b:'<div class="perk off"><b>Atendimento pelo WhatsApp no Delivery Pro, e atendente de IA no plano Casa Cheia</b></div>',p:WA+'<div class="perk off"><b>Atendente de IA no plano Casa Cheia</b></div>',s:IA+WA}[s.plan];
 }
 document.getElementById('shM').onclick=()=>{sheetYear=false;fillSheet()};
 document.getElementById('shA').onclick=()=>{sheetYear=true;fillSheet()};
@@ -144,7 +144,7 @@ const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 let yearly=false;
 function bill(){
   document.getElementById("bm").setAttribute("aria-pressed",!yearly);document.getElementById("ba").setAttribute("aria-pressed",yearly);
-  document.getElementById("billHint").innerHTML=yearly?"Pagamento único por 12 meses, com desconto já aplicado.":"Prefere economizar? <b>No anual o Básico sai a R$ 32,50 por mês.</b>";
+  document.getElementById("billHint").innerHTML=yearly?"Pagamento único por 12 meses, com desconto já aplicado.":"Prefere economizar? <b>No anual o Balcão sai a R$ 32,50 por mês.</b>";
   document.querySelectorAll(".pbox").forEach(b=>{const m=+b.dataset.m,a=+b.dataset.a,full=Math.round(m*1200)/100,save=full-a,pct=Math.round(save/full*100),eq=Math.floor(a/12*100)/100;
     b.innerHTML=yearly?`<div class="pr">${brl(eq)} <small>/mês</small></div><p class="was">${brl(a)} por ano · de <s>${brl(full)}</s></p><span class="deal">Você economiza ${brl(save)} no ano</span>`
       :`<div class="pr">${brl(m)} <small>/mês</small></div><p class="was">ou ${brl(a)} no plano anual</p><button class="nudge" type="button">No anual: economize ${brl(save)} por ano →</button>`;});
@@ -166,7 +166,7 @@ equipe:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3
 clientes:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
 seguro:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'};
 const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
-const PN={b:'Básico',p:'Profissional',s:'Sênior'},RANK={b:1,p:2,s:3};
+const PN={b:'Balcão',p:'Delivery Pro',s:'Casa Cheia'},RANK={b:1,p:2,s:3};
 const FEATS=[
 {k:'venda',t:'Vendas e caixa',d:'Venda no balcão, na mesa ou pelo celular.',f:[['PDV completo','Caixa com leitor de código de barras e fechamento por funcionário','b'],['PIX automático','O pedido é confirmado sozinho quando o PIX cai','b'],['Cardápio digital com sua marca','Logo, capa, cores, fotos e adicionais','b'],['QR Code e link próprio','Na mesa, no balcão, no Instagram e no WhatsApp','b'],['Maquininha integrada','Stone, Cielo, Rede, Getnet, PagBank e Mercado Pago no caixa','p'],['Totem de autoatendimento','O cliente pede e paga sozinho','s']]},
 {k:'salao',t:'Salão e garçom',d:'Do pedido na mesa ao fechamento da conta.',f:[['Comandas','Abertas por mesa ou por cliente','b'],['Reservas','Agenda de mesas com confirmação','b'],['Garçom no celular','Pedido lançado na mesa vai direto para a cozinha','p'],['Chamar o garçom','O cliente chama pela mesa e o garçom é avisado','p'],['Divisão de conta','Por pessoa ou por item, e transfere entre mesas','p']]},
@@ -188,16 +188,16 @@ function filt(){
   document.querySelectorAll('#pfilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pf));
   fwrap.innerHTML=FEATS.map(c=>{const f=c.f.filter(x=>RANK[x[2]]<=RANK[pf]);if(!f.length)return'';
     return '<div class="farea"><h3><span class="ic">'+ico(c.k)+'</span>'+c.t+'</h3><p>'+c.d+'</p><ul class="flist">'+f.map(x=>'<li title="'+x[1]+'">'+x[0]+(RANK[x[2]]===RANK[pf]&&pf!=='b'?' <em>novo</em>':'')+'</li>').join('')+'</ul></div>'}).join('');
-  fpick.innerHTML='<div><b>Plano '+(pf==='s'?'Profissional Sênior':PN[pf])+'</b><span>'+R$(P[pf][1])+' por mês · '+nIn(pf)+' recursos'+(pf!=='b'?'. Tudo do '+PN[pf==='p'?'b':'p']+', mais o que está marcado como novo':'')+'</span></div><a class="pill" href="/cadastro?plano='+PSLUG[pf]+'&ciclo=mensal">Testar 15 dias grátis</a>';
+  fpick.innerHTML='<div><b>Plano '+PN[pf]+'</b><span>'+R$(P[pf][1])+' por mês · '+nIn(pf)+' recursos'+(pf!=='b'?'. Tudo do '+PN[pf==='p'?'b':'p']+', mais o que está marcado como novo':'')+'</span></div><a class="pill" href="/cadastro?plano='+PSLUG[pf]+'&ciclo=mensal">Testar 15 dias grátis</a>';
   const nx=NEXT[pf];
-  fmore.innerHTML=nx?'<button type="button" class="btn ghost" data-go="'+nx+'">Ver os +'+(nIn(nx)-nIn(pf))+' recursos do '+PN[nx]+' →</button>':'';
+  fmore.innerHTML=nx?'<button type="button" class="btn ghost" data-go="'+nx+'">Ver os +'+(nIn(nx)-nIn(pf))+' recursos '+(nx==='s'?'da ':'do ')+PN[nx]+' →</button>':'';
   const g=fmore.querySelector('button');if(g)g.onclick=()=>{pf=g.dataset.go;filt();document.getElementById('pfilter').scrollIntoView({behavior:'smooth',block:'center'})};
 }
 document.querySelectorAll('#pfilter button').forEach(b=>b.onclick=()=>{pf=b.dataset.p;filt()});
 filt();
 const FAQ=[
-["Qual a diferença entre o mensal e o anual?","No mensal você paga todo mês. No anual paga uma vez por 12 meses e economiza: o Básico sai a R$ 32,50 por mês, e a economia chega a R$ 299,90 no ano no plano Sênior."],
-['O que é o atendimento pelo WhatsApp?','No plano Profissional, as conversas do WhatsApp da sua loja entram no MasterApp e podem virar pedido. No Profissional Sênior, uma atendente de IA responde seus clientes e fecha o pedido a qualquer hora, mesmo com a loja sem ninguém no celular.'],
+["Qual a diferença entre o mensal e o anual?","No mensal você paga todo mês. No anual paga uma vez por 12 meses e economiza: o Balcão sai a R$ 32,50 por mês, e a economia chega a R$ 299,90 no ano no plano Casa Cheia."],
+['O que é o atendimento pelo WhatsApp?','No plano Delivery Pro, as conversas do WhatsApp da sua loja entram no MasterApp e podem virar pedido. No plano Casa Cheia, uma atendente de IA responde seus clientes e fecha o pedido a qualquer hora, mesmo com a loja sem ninguém no celular.'],
 ['Preciso instalar algum aplicativo?','Não. O MasterApp abre no navegador do computador, do tablet ou do celular. O seu cliente também pede sem baixar nada.'],
 ['Serve para o meu tipo de negócio?','Atendemos lanchonetes, pizzarias, churrascarias, restaurantes, japoneses, marmitarias, açaí, cafeterias, food trucks, bares e distribuidoras.'],
 ['Cobram taxa por pedido?','Não. Você paga a mensalidade do plano e as vendas são todas suas.'],

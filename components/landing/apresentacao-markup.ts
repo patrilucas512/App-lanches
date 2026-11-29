@@ -91,10 +91,10 @@ export const apresentacaoMarkup = `<header class="top"><div class="wrap">
   <div class="wrap">
     <div>
       <p class="mono kick"><span>03</span><i></i><span>06</span><b>WhatsApp e IA</b></p><h2>Seu WhatsApp vendendo sozinho, até de madrugada.</h2>
-      <p class="lead">O que um sistema comum não faz: as conversas do WhatsApp entram no MasterApp, viram pedido e chegam à cozinha. No plano completo, uma atendente de IA atende e fecha o pedido por você.</p>
+      <p class="lead">O que um sistema comum não faz: as conversas do WhatsApp entram no MasterApp, viram pedido e chegam à cozinha. No plano Casa Cheia, uma atendente de IA atende e fecha o pedido por você.</p>
       <div class="tiers">
-        <div class="perk wa"><b>Profissional · Atendimento pelo WhatsApp</b><span>Conversas e pedidos do WhatsApp numa tela só. Sua equipe responde, acompanha e não perde nenhum cliente.</span></div>
-        <div class="perk ia"><b>Profissional Sênior · Atendente de IA</b><span>Responde dúvidas, mostra o cardápio, anota e fecha o pedido a qualquer hora, e ele já cai na cozinha. Você ajusta o jeito dela falar, e sua equipe assume a conversa quando quiser.</span></div>
+        <div class="perk wa"><b>Delivery Pro · Atendimento pelo WhatsApp</b><span>Conversas e pedidos do WhatsApp numa tela só. Sua equipe responde, acompanha e não perde nenhum cliente.</span></div>
+        <div class="perk ia"><b>Casa Cheia · Atendente de IA</b><span>Responde dúvidas, mostra o cardápio, anota e fecha o pedido a qualquer hora, e ele já cai na cozinha. Você ajusta o jeito dela falar, e sua equipe assume a conversa quando quiser.</span></div>
       </div>
       <div class="cta"><a class="btn main" href="#planos">Ver os planos</a></div>
       
@@ -115,7 +115,7 @@ export const apresentacaoMarkup = `<header class="top"><div class="wrap">
     <figure class="kit"><img src="/images/landing-nova/balcao.jpg" alt="Balcão com maquininha, impressora de comanda e tablet da cozinha" loading="lazy"><figcaption>Maquininha, impressora, tela da cozinha e celular conversando com o mesmo sistema.</figcaption></figure>
     <div class="fbar">
       <span class="small muted">Escolha um plano para ver o que vem nele:</span>
-      <div class="seg" role="group" aria-label="Filtrar por plano" id="pfilter"><button data-p="b" aria-pressed="true">Básico</button><button data-p="p" aria-pressed="false">Profissional</button><button data-p="s" aria-pressed="false">Sênior</button></div>
+      <div class="seg" role="group" aria-label="Filtrar por plano" id="pfilter"><button data-p="b" aria-pressed="true">Balcão</button><button data-p="p" aria-pressed="false">Delivery Pro</button><button data-p="s" aria-pressed="false">Casa Cheia</button></div>
     </div>
     <div class="fpick" id="fpick" aria-live="polite"></div>
     <div class="fwrap" id="fwrap"></div>
@@ -135,15 +135,15 @@ export const apresentacaoMarkup = `<header class="top"><div class="wrap">
       <h3>Vantagens de assinar o anual</h3>
       <ul>
         <li><b>Economia de até R$ 299,90 no ano</b><span>Você paga menos do que 12 mensalidades.</span></li>
-        <li><b>Básico sai a R$ 32,50 por mês</b><span>O menor preço do MasterApp.</span></li>
+        <li><b>Balcão sai a R$ 32,50 por mês</b><span>O menor preço do MasterApp.</span></li>
         <li><b>Paga uma vez e esquece</b><span>Sem boleto ou cobrança todo mês.</span></li>
         
       </ul>
     </div>
     <div class="plans">
-      <article class="plan"><h3>Básico</h3><div class="pbox" data-m="49.90" data-a="390"></div><p class="fits">Food truck, praça, marmitaria, açaí, café</p><ul><li>1 estabelecimento</li><li>Até 100 produtos</li><li>Até 5 funcionários</li><li>Caixa, garçom e entrega</li><li>Até 500 pedidos por mês</li></ul><a class="btn ghost" href="/cadastro?plano=basico&ciclo=mensal" data-plano="basico">Começar no Básico</a></article>
-      <article class="plan destaque"><span class="badge">Mais escolhido</span><h3>Profissional</h3><div class="pbox" data-m="89.90" data-a="990"></div><p class="fits">Lanchonete, pizzaria, japonês, bar, churrascaria</p><div class="perk wa"><b>Atendimento pelo WhatsApp</b><span>Conversas e pedidos do WhatsApp dentro do sistema</span></div><ul><li>Tudo do Básico</li><li>2 estabelecimentos</li><li>Produtos ilimitados</li><li>Até 15 funcionários e 4 caixas</li><li>Cozinha em tempo real</li><li>Até 2.000 pedidos por mês</li></ul><a class="btn main" href="/cadastro?plano=profissional&ciclo=mensal" data-plano="profissional">Quero o Profissional</a></article>
-      <article class="plan ai"><span class="badge">Completo</span><h3>Profissional Sênior</h3><div class="pbox" data-m="169.90" data-a="1738.90"></div><p class="fits">Restaurantes grandes, redes, distribuidoras</p><div class="perk ia"><b>Atendente de IA no WhatsApp</b><span>Atende e fecha pedidos a qualquer hora, e sua equipe assume quando quiser</span></div><ul><li>Tudo do Profissional, com WhatsApp</li><li>Estabelecimentos ilimitados</li><li>Equipe e caixas ilimitados</li><li>Pedidos ilimitados</li><li>Impressoras ilimitadas</li></ul><a class="btn ghost" href="/cadastro?plano=senior&ciclo=mensal" data-plano="senior">Quero sem limites</a></article>
+      <article class="plan"><h3>Balcão</h3><div class="pbox" data-m="49.90" data-a="390"></div><p class="fits">Lanchonete, açaí, cafeteria, adega, food truck</p><ul><li>1 estabelecimento</li><li>Até 100 produtos</li><li>Até 5 funcionários</li><li>Caixa, garçom e entrega</li><li>Até 500 pedidos por mês</li></ul><a class="btn ghost" href="/cadastro?plano=basico&ciclo=mensal" data-plano="basico">Começar no Balcão</a></article>
+      <article class="plan destaque"><span class="badge">Mais escolhido</span><h3>Delivery Pro</h3><div class="pbox" data-m="89.90" data-a="990"></div><p class="fits">Pizzaria, hamburgueria, marmitaria, japonês, distribuidora</p><div class="perk wa"><b>Atendimento pelo WhatsApp</b><span>Conversas e pedidos do WhatsApp dentro do sistema</span></div><ul><li>Tudo do Balcão</li><li>2 estabelecimentos</li><li>Produtos ilimitados</li><li>Até 15 funcionários e 4 caixas</li><li>Cozinha em tempo real</li><li>Até 2.000 pedidos por mês</li></ul><a class="btn main" href="/cadastro?plano=profissional&ciclo=mensal" data-plano="profissional">Quero o Delivery Pro</a></article>
+      <article class="plan ai"><span class="badge">Completo</span><h3>Casa Cheia</h3><div class="pbox" data-m="169.90" data-a="1738.90"></div><p class="fits">Restaurante, churrascaria, bar, redes e distribuidoras grandes</p><div class="perk ia"><b>Atendente de IA no WhatsApp</b><span>Atende e fecha pedidos a qualquer hora, e sua equipe assume quando quiser</span></div><ul><li>Tudo do Delivery Pro, com WhatsApp</li><li>Estabelecimentos ilimitados</li><li>Equipe e caixas ilimitados</li><li>Pedidos ilimitados</li><li>Impressoras ilimitadas</li></ul><a class="btn ghost" href="/cadastro?plano=senior&ciclo=mensal" data-plano="senior">Quero a Casa Cheia</a></article>
     </div>
   </div>
 </section>
