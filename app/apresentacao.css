@@ -345,3 +345,9 @@ html:has(.ma-land){scroll-padding-top:72px;scroll-behavior:smooth}
 /* botões dos planos Balcão e Casa Cheia acendem em abóbora ao passar o mouse ou tocar */
 .ma-land .plan .btn.ghost{transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
 .ma-land .plan .btn.ghost:hover,.ma-land .plan .btn.ghost:focus-visible,.ma-land .plan .btn.ghost:active{background:var(--ember);border-color:var(--ember);color:#fff;box-shadow:0 12px 30px rgba(232,87,42,.35)}
+/* rodapé: marca centralizada e links embaixo, maiores e legíveis */
+.ma-land footer .wrap{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px max(5vw,16px);text-align:center}
+.ma-land footer .logo{font-size:28px}
+.ma-land footer nav{justify-content:center;gap:12px 28px}
+.ma-land footer nav a{font-size:17px;color:#d9cabd;padding:8px 2px}
+.ma-land footer nav a:hover,.ma-land footer nav a:focus-visible{color:var(--ember2)}
