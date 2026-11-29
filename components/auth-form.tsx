@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/client";
 import { LEGAL_LINKS, SAAS_PRIVACY_VERSION, SAAS_TERMS_VERSION } from "@/lib/legal";
 import "@/components/legal-document.css";
 import { withLoginNext } from "@/lib/login-next";
+import { readAttribution } from "@/lib/ad-attribution";
+import { trackMeta } from "@/components/site-tracking";
 
 export function AuthForm({ mode, notice = "", next = null, plan = null }: { mode: "login" | "signup"; notice?: string; next?: string | null; plan?: { tier: string; cycle: string } | null }) {
   const [loading, setLoading] = useState(false);
@@ -27,6 +29,8 @@ export function AuthForm({ mode, notice = "", next = null, plan = null }: { mode
         if (email !== emailConfirmation) throw new Error("Os dois endereços de e-mail precisam ser iguais.");
         if (data.get("legal_accept") !== "on") throw new Error("Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.");
         const redirectOrigin = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
+        // De qual anúncio ou link a pessoa veio (lib/ad-attribution.ts); vai para organizations.acquisition_attribution.
+        const acquisition = readAttribution();
         const { data: signup, error } = await supabase.auth.signUp({
           email,
           password,
@@ -34,11 +38,12 @@ export function AuthForm({ mode, notice = "", next = null, plan = null }: { mode
             // Fase 98I: a versão aceita vai com o cadastro; o banco grava o aceite com a data do servidor
             // (public.legal_acceptances, gatilho em auth.users).
             // Plano escolhido na landing: public.create_establishment começa o teste nele (requested_plan/requested_cycle).
-            data: { full_name: String(data.get("name") ?? ""), phone: String(data.get("phone") ?? ""), legal_terms_version: SAAS_TERMS_VERSION, legal_privacy_version: SAAS_PRIVACY_VERSION, ...(plan ? { requested_plan: plan.tier, requested_cycle: plan.cycle } : {}) },
+            data: { full_name: String(data.get("name") ?? ""), phone: String(data.get("phone") ?? ""), legal_terms_version: SAAS_TERMS_VERSION, legal_privacy_version: SAAS_PRIVACY_VERSION, ...(plan ? { requested_plan: plan.tier, requested_cycle: plan.cycle } : {}), ...(acquisition ? { acquisition } : {}) },
             emailRedirectTo: `${redirectOrigin}/auth/callback?next=/onboarding`,
           },
         });
         if (error) throw error;
+        trackMeta("CompleteRegistration");
         if (signup.session) {
           window.location.assign("/onboarding");
           return;
