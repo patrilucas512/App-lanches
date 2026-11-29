@@ -1,5 +1,7 @@
 // Landing da página inicial: tábua giratória, planos, recursos e dúvidas. Carregada por components/landing/apresentacao-script.tsx.
 (()=>{if(!document.getElementById('stage'))return;
+// No iPhone, :active só acende o botão no toque se a página escutar toques.
+document.addEventListener('touchstart',()=>{},{passive:true});
 {
 const S={burger:'/images/landing-nova/lojas/burger.jpg',pizza:'/images/landing-nova/lojas/pizza.jpg',churrasco:'/images/landing-nova/lojas/churrasco.jpg',sushi:'/images/landing-nova/lojas/sushi.jpg',marmita:'/images/landing-nova/lojas/marmita.jpg',prato:'/images/landing-nova/lojas/prato.jpg',acai:'/images/landing-nova/lojas/acai.jpg',coffee:'/images/landing-nova/lojas/coffee.jpg',truck:'/images/landing-nova/lojas/truck.jpg',bar:'/images/landing-nova/lojas/bar.jpg',bebidas:'/images/landing-nova/lojas/bebidas.jpg'};
 const P={b:['Balcão',49.9,390],p:['Delivery Pro',89.9,990],s:['Casa Cheia',169.9,1738.9]};
