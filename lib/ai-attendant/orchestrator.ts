@@ -5,6 +5,7 @@ import { routeByRules } from "./intent-router";
 import { availableTools, executeMasterAppTool } from "./masterapp-tools";
 import { getAIProvider } from "./providers";
 import { processConversationalOrder } from "./order-conversation";
+import { configuredHandoff } from "./handoff-rules";
 import { findComplementaryKnowledge, getAIQuotaState, loadActiveAIConfig, normalizedLearningTopic, shapeAnswer } from "./config";
 import type { ConversationTurn, IntentDecision } from "./types";
 
@@ -20,16 +21,6 @@ async function logEvent(admin: ReturnType<typeof createAdminClient>, connection:
 
 async function logUsage(admin:ReturnType<typeof createAdminClient>,connection:Connection,input:Record<string,unknown>){
   await admin.from("ai_usage_events").insert({establishment_id:connection.establishment_id,...input});
-}
-
-function configuredHandoff(text:string,rules:Record<string,boolean>){
-  const checks:Array<[string,RegExp]>=[
-    ["customer_requests_human",/\b(atendente|humano|pessoa|gerente)\b/i],["complaint",/\b(reclama|péssim|pessim|horrível|horrivel)\b/i],
-    ["refund",/\b(reembolso|estorno|devolver.*dinheiro)\b/i],["payment_problem",/\b(pagamento.*(erro|falh|problema)|cobrança.*indevida)\b/i],
-    ["late_order",/\b(pedido.*(atras|demor)|não chegou|nao chegou)\b/i],["wrong_order",/\b(pedido.*errado|veio errado|faltou item)\b/i],
-    ["irritated",/\b(absurdo|raiva|irritad|processo vocês|procon)\b/i],
-  ];
-  return checks.some(([key,pattern])=>rules[key]&&pattern.test(text));
 }
 
 async function isWithinBusinessHours(admin: ReturnType<typeof createAdminClient>, establishmentId:string) {
